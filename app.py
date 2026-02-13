@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, jsonify, redirect, url_for, flash
+from werkzeug.exceptions import BadRequest
 import requests, os, uuid, base64, json, time
 from datetime import datetime, timedelta
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
@@ -284,7 +285,14 @@ def generate_image(prompt, image_input_b64=None):
         raise e
 
 def process_response(res):
-    data = res.json()
+    try:
+        data = res.json()
+    except ValueError as exc:
+        body_preview = (res.text or "")[:500]
+        raise Exception(
+            "Image API returned a non-JSON response. "
+            f"Status: {res.status_code}, body preview: {body_preview}"
+        ) from exc
     if "error" in data:
         raise Exception(f"API Error: {data['error']}")
     if "data" not in data or not data["data"]:
@@ -309,6 +317,18 @@ def process_response(res):
         f.write(img_bytes)
 
     return f"/static/generated/{filename}"
+
+
+def get_json_payload():
+    """Safely parse JSON payload and return a dictionary."""
+    try:
+        data = request.get_json(silent=False)
+    except BadRequest:
+        raise ValueError("Invalid JSON in request body")
+
+    if not isinstance(data, dict):
+        raise ValueError("Request body must be a JSON object")
+    return data
 
 
 # ================= ROUTES =================
@@ -383,8 +403,8 @@ def index():
 @app.route("/generate", methods=["POST"])
 @login_required
 def generate():
-    data = request.get_json()
     try:
+        data = get_json_payload()
         prompt = build_prompt(data)
         image_url = generate_image(prompt, data.get("image"))
 
@@ -399,8 +419,8 @@ def generate():
 @app.route("/generate_floorplan", methods=["POST"])
 @login_required
 def generate_floorplan():
-    data = request.get_json()
     try:
+        data = get_json_payload()
         floors = data.get("floors", [])
         reference_image = data.get("reference_image")
         house_dimensions = data.get("house_dimensions")
@@ -423,8 +443,8 @@ def generate_floorplan():
 @app.route("/generate_exterior", methods=["POST"])
 @login_required
 def generate_exterior():
-    data = request.get_json()
     try:
+        data = get_json_payload()
         prompt = build_exterior_prompt(data)
         image_url = generate_image(prompt)
         return jsonify({"image_url": image_url, "prompt_used": prompt})
@@ -435,8 +455,8 @@ def generate_exterior():
 @app.route("/save_project", methods=["POST"])
 @login_required
 def save_project():
-    data = request.get_json()
     try:
+        data = get_json_payload()
         project_name = data.get("name", "Untitled Project")
         floors = data.get("floors", [])
         filename = data.get("filename") # Check if we have an existing filename
