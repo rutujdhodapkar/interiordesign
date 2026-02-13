@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior AI | Professional Design Suite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8a2be2;
+            --primary-glow: rgba(138, 43, 226, 0.4);
+            --bg: #06070a;
+            --card-bg: rgba(30, 32, 45, 0.8);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #e1e1e6;
+            --text-dim: #a1a1aa;
+            --accent: #6c5ce7;
+            --surface-glow: rgba(138, 43, 226, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, rgba(138, 43, 226, 0.18), transparent 45%), var(--bg);
+            color: var(--text);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Layout --- */
+        .sidebar {
+            width: 320px;
+            background: rgba(12, 13, 20, 0.7);
+            border-right: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+            box-shadow: 10px 0 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            background: radial-gradient(circle at 60% 0%, rgba(138, 43, 226, 0.12), transparent 55%);
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            position: relative;
+        }
+
+        /* --- UI Elements --- */
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            background: linear-gradient(90deg, #fff, #8a2be2);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .label {
+            font-size: 14px;
+            color: var(--text-dim);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pill {
+            padding: 10px 18px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--text-dim);
+        }
+
+        .pill:hover {
+            border-color: var(--primary);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .pill.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .input-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            width: 100%;
+            color: #fff;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-box:focus {
+            border-color: var(--primary);
+        }
+
+        .add-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 13px;
+            box-shadow: 0 12px 25px rgba(138, 43, 226, 0.25);
+        }
+
+        .add-btn:hover {
+            opacity: 0.9;
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: #fff;
+            box-shadow: 0 0 12px var(--surface-glow);
+        }
+
+        .main-tabs {
+            display: flex;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 8px;
+            border-radius: 14px;
+            width: fit-content;
+        }
+
+        .main-tabs-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-dim);
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .panel-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(12px);
+        }
+
+        .helper-card {
+            background: rgba(138, 43, 226, 0.08);
+            border: 1px solid rgba(138, 43, 226, 0.25);
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .helper-card p {
+            color: var(--text-dim);
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .house-inputs {
+            display: grid;
+            gap: 14px;
+        }
+
+        .house-dimensions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+        }
+
+        .image-frame {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            min-height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-dim);
+            padding: 20px;
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.03);
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+
+        /* --- Splash Screen --- */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            background: #000000;
+            overflow: hidden;
+        }
+
+        .splash-main-content {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .splash-main-content h1 {
+            font-size: 64px;
+            margin-bottom: 60px;
+            background: linear-gradient(90deg, #fff, #8a2be2);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        .splash-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .new-design-btn {
+            background: var(--primary);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            border: none;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .new-design-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+
+        #name-input-container {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .start-btn {
+            margin-top: 10px;
+            background: white;
+            color: black;
+            padding: 18px;
+            border-radius: 14px;
+            border: none;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .start-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .splash-history {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 500px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            padding-bottom: 40px;
+        }
+
+        #splash-history-list {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        #splash-history-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        #splash-history-list::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+
+        .history-item-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .history-item-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        /* --- Special Widgets --- */
+        .table-input {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .table-input td {
+            padding: 8px 4px;
+        }
+
+        .custom-input-wrapper {
+            display: none;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .custom-input-wrapper.visible {
+            display: block;
+        }
+
+        /* --- Right Panel List --- */
+        .sidebar-room-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-top: 8px;
+            margin-left: 12px;
+            font-size: 13px;
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-room-item:hover {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .room-actions {
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+            display: none;
+            align-items: center;
+            gap: 4px;
+            padding: 0 8px;
+            background: linear-gradient(90deg, transparent, var(--bg) 40%);
+        }
+
+        .sidebar-room-item:hover .room-actions {
+            display: flex;
+        }
+
+        .action-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+
+        .edit-action {
+            background: var(--primary);
+            color: white;
+        }
+
+        .delete-action {
+            background: #ff4757;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+            filter: brightness(1.2);
+        }
+
+        .sidebar-room-item.active {
+            border-color: var(--primary);
+            background: rgba(138, 43, 226, 0.15);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .sidebar-room-item h5 {
+            font-size: 14px;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+
+        .sidebar-room-item span {
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        .generate-all-btn {
+            margin-top: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 14px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.3);
+            width: 100%;
+        }
+
+        /* --- Upload UI --- */
+        .file-upload {
+            border: 2px dashed var(--border);
+            padding: 20px;
+            text-align: center;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(138, 43, 226, 0.05);
+        }
+
+        /* --- Loader --- */
+        #loader {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="splash-screen">
+        <div class="splash-main-content">
+            <h1>INTERIOR AI</h1>
+
+            <div class="splash-card" id="splash-actions">
+                <button class="new-design-btn" onclick="showNameInput()">
+                    <span>✦</span> New Design
+                </button>
+
+                <div id="name-input-container" style="display: none;">
+                    <input type="text" id="new-project-name" class="input-box"
+                        placeholder="Project Name (e.g. Dream House)"
+                        style="margin-bottom: 12px; padding: 18px; font-size: 16px; width: 100%;">
+                    <button class="start-btn" onclick="startNewProject()">
+                        Start Designing <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="splash-history">
+            <div class="label" style="text-align: center; margin-bottom: 20px;">Or Continue Recent Work</div>
+            <div id="splash-history-list">
+                <!-- History items will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+        <h1 style="display: flex; justify-content: space-between; align-items: center;">
+            <span>INTERIOR AI</span>
+            <span id="active-project-tag"
+                style="font-size: 10px; color: var(--primary); background: rgba(138, 43, 226, 0.1); padding: 4px 8px; border-radius: 10px;">New
+                Project</span>
+        </h1>
+
+        <button class="add-btn" onclick="addFloor()">
+            <span>+</span> Add Floor
+        </button>
+
+        <div id="floor-list" style="margin-top: 10px; flex: 1;">
+            <!-- Floors will appear here -->
+        </div>
+
+        <button class="generate-all-btn" id="gen-btn" onclick="generateAll()" style="display: none;">
+            GENERATE ALL
+        </button>
+    </div>
+
+    <div class="main-content" id="config-panel">
+        <div id="user-info-header"
+            style="position: absolute; top: 20px; right: 40px; display: flex; align-items: center; gap: 15px; z-index: 100;">
+            <div style="text-align: right;">
+                <div style="font-weight: 600; color: #fff; font-size: 14px;">{{ current_user.username }}</div>
+                <a href="/logout"
+                    style="color: var(--primary); text-decoration: none; font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Logout</a>
+            </div>
+            <div
+                style="width: 35px; height: 35px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white;">
+                {{ current_user.username[0] | upper }}
+            </div>
+        </div>
+
+        <div class="main-tabs-wrapper" style="margin-top: 60px;">
+            <div class="main-tabs">
+                <button class="tab-btn active" data-tab="interior">Interior</button>
+                <button class="tab-btn" data-tab="floorplan">2D Plan</button>
+                <button class="tab-btn" data-tab="exterior">Exterior</button>
+            </div>
+            <button class="add-btn" style="padding: 10px 16px;" onclick="generateSelected()">Generate Selected</button>
+            <button class="btn-secondary" style="padding: 10px 16px;" onclick="generateEverything()">Generate
+                Everything</button>
+        </div>
+
+        <div id="tab-interior" class="tab-panel active">
+            <div id="welcome-message" style="text-align: center; margin-top: 100px;">
+                <p style="font-size: 40px;">✨</p>
+                <h2 style="margin: 20px 0;">Start Your Design Journey</h2>
+                <p style="color: var(--text-dim);">Add a floor and add rooms to begin designing</p>
+                <div class="helper-card" style="margin-top: 30px; text-align: left;">
+                    <div>
+                        <div style="font-weight: 600; color: #fff;">Quick start</div>
+                        <p>1) Add a floor • 2) Add rooms with dimensions or a layout image • 3) Generate interior, 2D
+                            plan, and exterior.</p>
+                    </div>
+                    <button class="add-btn" onclick="quickStart()">Add Floor</button>
+                </div>
+            </div>
+
+            <div id="room-display" style="display: none;">
+                <!-- Generated image shows here -->
+                <div class="section" style="text-align: center;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <div class="label" style="margin:0;">Generated Result</div>
+                        <div style="display:flex; gap:8px;">
+                            <button class="add-btn" style="padding:6px 12px; font-size:12px;"
+                                onclick="generateActiveRoom()">Generate Room</button>
+                            <button class="pill" style="padding:6px 12px; font-size:12px;" onclick="showConfig()">Edit
+                                Details</button>
+                        </div>
+                    </div>
+                    <div id="room-image-container" class="image-frame">
+                        <p id="no-image-text">No image generated yet. Click 'Generate' to
+                            see magic happen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="room-config" style="display: none;">
+                <div class="section">
+                    <div class="label" id="config-room-title">Configuring Room</div>
+                    <input type="text" id="room_name" class="input-box"
+                        placeholder="Enter Room Name (e.g. Master Bedroom, Kids Room...)" style="margin-bottom: 20px;">
+
+                    <div class="label">Room Type</div>
+                    <div class="btn-group" data-single="true" id="room_type">
+                        <div class="pill active">Living Room</div>
+                        <div class="pill">Bedroom</div>
+                        <div class="pill">Kitchen</div>
+                        <div class="pill">Office</div>
+                        <div class="pill">Bathroom</div>
+                        <div class="pill">Dining</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="label">Space Input</div>
+                    <p style="color: var(--text-dim); margin-bottom: 12px;">
+                        Choose one input mode for this room: dimensions or a layout image.
+                    </p>
+                    <div class="btn-group option-grid" data-single="true" id="room-input-mode">
+                        <div class="pill active">Use Dimensions</div>
+                        <div class="pill">Use Layout Image</div>
+                    </div>
+                    <div class="house-inputs" style="margin-top: 16px;">
+                        <div id="room-dimensions-panel">
+                            <table class="table-input">
+                                <tr>
+                                    <td><input type="number" id="room_width" class="input-box" placeholder="Width (ft)">
+                                    </td>
+                                    <td><input type="number" id="room_length" class="input-box"
+                                            placeholder="Length (ft)">
+                                    </td>
+                                    <td><input type="number" id="room_height" class="input-box"
+                                            placeholder="Height (ft)">
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div id="room-image-panel" style="display: none;">
+                            <div class="file-upload" onclick="document.getElementById('room_img').click()">
+                                <p id="upload-status">Upload Layout Image</p>
+                                <input type="file" id="room_img" hidden accept="image/*"
+                                    onchange="handleFileUpload(this)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="label">Interior Style</div>
+                    <div class="btn-group" id="styles">
+                        <div class="pill">Modern</div>
+                        <div class="pill">Minimalist</div>
+                        <div class="pill">Luxury</div>
+                        <div class="pill">Scandinavian</div>
+                        <div class="pill" data-custom="true">Custom...</div>
+                    </div>
+                    <div class="custom-input-wrapper" id="custom-styles-wrapper">
+                        <input type="text" class="input-box" placeholder="Enter custom style..." id="custom_style">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="label">Colors to include</div>
+                    <div class="btn-group" id="colors">
+                        <div class="pill">White</div>
+                        <div class="pill">Beige</div>
+                        <div class="pill">Grey</div>
+                        <div class="pill">Charcoal</div>
+                        <div class="pill">Wood</div>
+                        <div class="pill" data-custom="true">Custom...</div>
+                    </div>
+                    <div class="custom-input-wrapper" id="custom-colors-wrapper">
+                        <input type="text" class="input-box" placeholder="Enter custom colors..." id="custom_color">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="label">Furniture</div>
+                    <div class="btn-group" id="furniture">
+                        <div class="pill">Modern Sofa</div>
+                        <div class="pill">Ambient Lighting</div>
+                        <div class="pill">Indoor Plants</div>
+                        <div class="pill">Minimal Desk</div>
+                        <div class="pill" data-custom="true">Custom...</div>
+                    </div>
+                    <div class="custom-input-wrapper" id="custom-furniture-wrapper">
+                        <input type="text" class="input-box" placeholder="Enter custom furniture..."
+                            id="custom_furniture">
+                    </div>
+                </div>
+
+                <button class="add-btn" style="width: 100%;" id="save-room-btn" onclick="saveRoom()">Done - Save
+                    Room</button>
+            </div>
+        </div>
+
+        <div id="tab-floorplan" class="tab-panel">
+            <div class="panel-card">
+                <div class="label">House Inputs</div>
+                <p style="color: var(--text-dim); margin-bottom: 16px;">
+                    Choose to provide overall house dimensions or upload a layout image for the 2D plan.
+                </p>
+                <div class="btn-group option-grid" data-single="true" id="house-input-mode">
+                    <div class="pill active">Use House Dimensions</div>
+                    <div class="pill">Use Layout Image</div>
+                </div>
+                <div class="house-inputs" style="margin-top: 16px;">
+                    <div id="house-dimensions-panel">
+                        <div class="house-dimensions-grid">
+                            <input type="number" id="house_width" class="input-box" placeholder="House Width (ft)">
+                            <input type="number" id="house_length" class="input-box" placeholder="House Length (ft)">
+                            <input type="number" id="house_height" class="input-box" placeholder="House Height (ft)">
+                        </div>
+                    </div>
+                    <div id="house-image-panel" style="display: none;">
+                        <div class="file-upload" onclick="document.getElementById('house_layout_img').click()">
+                            <p id="house-upload-status">Upload House Layout Image</p>
+                            <input type="file" id="house_layout_img" hidden accept="image/*"
+                                onchange="handleHouseUpload(this)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-card">
+                <div class="label">Auto 2D Plan</div>
+                <p style="color: var(--text-dim); margin-bottom: 16px;">
+                    Generate a clean 2D plan for all floors based on your room dimensions or uploaded layouts.
+                </p>
+                <button class="add-btn" onclick="generateFloorplan()">Generate Floor Plan</button>
+            </div>
+            <div class="panel-card">
+                <div class="label">Floor Plan Preview</div>
+                <div id="floorplan-image" class="image-frame">No floor plan generated yet.</div>
+            </div>
+        </div>
+
+        <div id="tab-exterior" class="tab-panel">
+            <div class="panel-card">
+                <div class="label">Exterior Style</div>
+                <p style="color: var(--text-dim); margin-bottom: 16px;">
+                    Uses your room/floor layout to guide massing and facade proportions.
+                </p>
+                <div class="btn-group option-grid" data-single="true" id="exterior-style">
+                    <div class="pill active">Modern</div>
+                    <div class="pill">Minimalist</div>
+                    <div class="pill">Classic</div>
+                    <div class="pill">Industrial</div>
+                    <div class="pill">Coastal</div>
+                </div>
+            </div>
+            <div class="panel-card">
+                <div class="label">Color Palette</div>
+                <div class="btn-group option-grid" id="exterior-colors">
+                    <div class="pill">White</div>
+                    <div class="pill">Sand</div>
+                    <div class="pill">Stone Gray</div>
+                    <div class="pill">Graphite</div>
+                    <div class="pill">Terracotta</div>
+                </div>
+            </div>
+            <div class="panel-card">
+                <div class="label">Theme & Accents</div>
+                <div class="btn-group option-grid" data-single="true" id="exterior-theme">
+                    <div class="pill active">Contemporary</div>
+                    <div class="pill">Resort</div>
+                    <div class="pill">Urban</div>
+                    <div class="pill">Countryside</div>
+                </div>
+                <div class="btn-group option-grid" id="exterior-accents" style="margin-top: 12px;">
+                    <div class="pill">Wood Slats</div>
+                    <div class="pill">Stone Cladding</div>
+                    <div class="pill">Large Windows</div>
+                    <div class="pill">Metal Roof</div>
+                    <div class="pill">Greenery</div>
+                </div>
+            </div>
+            <div class="panel-card">
+                <button class="add-btn" onclick="generateExterior()">Generate Exterior</button>
+            </div>
+            <div class="panel-card">
+                <div class="label">Exterior Preview</div>
+                <div id="exterior-image" class="image-frame">No exterior generated yet.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <p id="loader-text">Designing your dream space...</p>
+        <div id="loader-details" style="font-size: 12px; color: var(--text-dim); margin-top: 10px;"></div>
+    </div>
+
+    <!-- Result Grid Modal (Optional now, since we show individual images) -->
+    <div id="result-overlay"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; overflow-y:auto; padding: 40px;">
+        <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 id="result-title">Project Overview</h2>
+            <button class="pill" onclick="closeResults()">Close</button>
+        </div>
+        <div id="result-grid"
+            style="display:grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 20px;"></div>
+    </div>
+
+    <script>
+        let floors = [];
+        let activeFloorIndex = null;
+        let activeRoomIndex = null;
+        let uploadedImgB64 = null;
+        let lastFloorplanImage = null;
+        let lastExteriorImage = null;
+        let houseImageB64 = null;
+        let houseDimensions = { w: '', l: '', h: '' };
+        let roomInputMode = 'Use Dimensions';
+
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.tab;
+                tabButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                tabPanels.forEach(panel => {
+                    panel.classList.toggle('active', panel.id === `tab-${target}`);
+                });
+            });
+        });
+
+        // --- State Management ---
+        function addFloor() {
+            const floorIndex = floors.length;
+            let name;
+            if (floorIndex === 0) {
+                name = "Ground Floor";
+            } else {
+                name = `Floor ${floorIndex}`;
+            }
+            floors.push({ name: name, rooms: [] });
+            renderFloors();
+        }
+
+        function renderFloors() {
+            const container = document.getElementById('floor-list');
+            const genBtn = document.getElementById('gen-btn');
+
+            let hasRooms = false;
+            container.innerHTML = floors.map((f, i) => {
+                if (f.rooms.length > 0) hasRooms = true;
+                return `
+                <div class="section" style="margin-bottom: 20px; background: rgba(255,255,255,0.02); padding: 12px; border-radius: 12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-weight:600; color: var(--primary);">${f.name}</span>
+                        <button class="btn-secondary" style="margin:0; font-size:11px; padding:4px 8px;" onclick="initRoomAdd(${i})">+ Room</button>
+                    </div>
+                    <div id="rooms-in-floor-${i}">
+                        ${f.rooms.map((room, rIdx) => {
+                    const isActive = (activeFloorIndex === i && activeRoomIndex === rIdx);
+                    return `
+                            <div class="sidebar-room-item ${isActive ? 'active' : ''}" onclick="editRoom(${i}, ${rIdx})">
+                                <h5>${room.name || room.type}</h5>
+                                <span>${room.type} • ${room.styles.join(', ')}</span>
+                                <div class="room-actions">
+                                    <button class="action-btn edit-action" title="Edit" onclick="event.stopPropagation(); triggerEdit(${i}, ${rIdx})">✎</button>
+                                    <button class="action-btn delete-action" title="Delete" onclick="event.stopPropagation(); deleteRoom(${i}, ${rIdx})">✕</button>
+                                </div>
+                            </div>
+                            `;
+                }).join('')}
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            genBtn.style.display = hasRooms ? 'block' : 'none';
+            debouncedAutoSave();
+        }
+
+        // --- Splash & Project Logic ---
+        let currentProjectName = "Untitled Project";
+        let currentProjectFilename = null; // Track filename for updates
+
+        function debounce(func, timeout = 1000) {
+            let timer;
+            return (...args) => {
+                clearTimeout(timer);
+                timer = setTimeout(() => { func.apply(this, args); }, timeout);
+            };
+        }
+
+        const debouncedAutoSave = debounce(() => autoSaveProject());
+
+        function showNameInput() {
+            document.querySelector('.new-design-btn').style.display = 'none';
+            document.getElementById('name-input-container').style.display = 'block';
+            document.getElementById('new-project-name').focus();
+        }
+
+        function startNewProject() {
+            const name = document.getElementById('new-project-name').value.trim();
+            if (!name) {
+                alert("Please enter a project name");
+                return;
+            }
+            currentProjectName = name;
+            document.getElementById('active-project-tag').innerText = name;
+            document.getElementById('splash-screen').style.display = 'none';
+            document.documentElement.style.setProperty('--bg', '#09090b');
+
+            // Initial clear for new project
+            floors = [];
+            renderFloors();
+        }
+
+        async function fetchSplashHistory() {
+            const list = document.getElementById('splash-history-list');
+            list.innerHTML = `<p style="text-align: center; color: var(--text-dim);">Loading history...</p>`;
+
+            try {
+                const res = await fetch('/history');
+                const projects = await res.json();
+
+                if (projects.length === 0) {
+                    list.innerHTML = `<p style="text-align: center; color: var(--text-dim); font-size: 14px;">No past projects found</p>`;
+                    return;
+                }
+
+                list.innerHTML = projects.slice(0, 5).map(p => {
+                    const date = new Date(p.timestamp).toLocaleDateString();
+                    return `
+                    <div class="history-item-card" onclick="loadProjectFromSplash('${p.filename}')">
+                        <div>
+                            <div style="font-weight: 600;">${p.name}</div>
+                            <div style="font-size: 11px; color: var(--text-dim);">${date}</div>
+                        </div>
+                        <span style="color: var(--primary);">Open →</span>
+                    </div>
+                    `;
+                }).join('');
+            } catch (e) {
+                list.innerHTML = `<p style="text-align: center; color: #ff4757;">Failed to load history</p>`;
+            }
+        }
+
+        async function autoSaveProject() {
+            if (floors.length === 0 && !currentProjectFilename) return;
+
+            try {
+                const res = await fetch('/save_project', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: currentProjectName,
+                        floors,
+                        filename: currentProjectFilename
+                    })
+                });
+                const result = await res.json();
+                if (result.status === "success") {
+                    currentProjectFilename = result.filename;
+                    console.log("Auto-saved: " + result.filename);
+                }
+            } catch (e) {
+                console.error("Auto-save failed:", e);
+            }
+        }
+
+        async function loadProjectFromSplash(filename) {
+            try {
+                const res = await fetch(`/load_project/${filename}`);
+                const data = await res.json();
+
+                floors = data.floors;
+                currentProjectName = data.name;
+                currentProjectFilename = filename; // Track for updates
+                activeFloorIndex = null;
+                activeRoomIndex = null;
+
+                document.getElementById('active-project-tag').innerText = currentProjectName;
+                document.getElementById('splash-screen').style.display = 'none';
+                document.documentElement.style.setProperty('--bg', '#09090b');
+
+                renderFloors();
+            } catch (e) {
+                alert("Error loading project: " + e);
+            }
+        }
+
+        // Initialize Splash History
+        fetchSplashHistory();
+        toggleHouseInputMode();
+        toggleRoomInputMode();
+
+        function initRoomAdd(floorIdx) {
+            activeFloorIndex = floorIdx;
+            activeRoomIndex = null;
+            resetConfigForm();
+            showConfig();
+            document.getElementById('config-room-title').innerText = `Adding Room to ${floors[floorIdx].name}`;
+            document.getElementById('save-room-btn').innerText = "Done - Save Room";
+            renderFloors();
+        }
+
+        function quickStart() {
+            addFloor();
+            initRoomAdd(0);
+        }
+
+        function showConfig() {
+            document.getElementById('welcome-message').style.display = 'none';
+            document.getElementById('room-display').style.display = 'none';
+            document.getElementById('room-config').style.display = 'block';
+        }
+
+        function showDisplay() {
+            document.getElementById('welcome-message').style.display = 'none';
+            document.getElementById('room-config').style.display = 'none';
+            document.getElementById('room-display').style.display = 'block';
+        }
+
+        function resetConfigForm() {
+            document.querySelectorAll('#room-config .pill').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('#room-config input').forEach(i => i.value = '');
+            document.querySelectorAll('#room-config .custom-input-wrapper').forEach(w => w.classList.remove('visible'));
+            uploadedImgB64 = null;
+            document.getElementById('upload-status').innerText = "Upload Layout Image";
+            // Default active
+            document.getElementById('room_type').querySelector('.pill').classList.add('active');
+            document.getElementById('room-input-mode').querySelector('.pill').classList.add('active');
+            toggleRoomInputMode();
+        }
+
+        // --- UI Interactions ---
+        document.querySelectorAll(".btn-group").forEach(group => {
+            group.addEventListener("click", e => {
+                const pill = e.target.closest(".pill");
+                if (!pill) return;
+
+                const single = group.dataset.single;
+                const isCustom = pill.dataset.custom;
+
+                if (single) {
+                    group.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+                    pill.classList.add("active");
+                } else {
+                    pill.classList.toggle("active");
+                }
+
+                // Handle custom input visibility
+                if (isCustom) {
+                    const wrapperId = `custom-${group.id}-wrapper`;
+                    const wrapper = document.getElementById(wrapperId);
+                    if (pill.classList.contains('active')) {
+                        wrapper.classList.add('visible');
+                    } else {
+                        wrapper.classList.remove('visible');
+                    }
+                }
+
+                if (group.id === 'house-input-mode') {
+                    toggleHouseInputMode();
+                }
+
+                if (group.id === 'room-input-mode') {
+                    toggleRoomInputMode();
+                }
+
+                // Auto-sync and save on selection
+                if (!['house-input-mode', 'room-input-mode'].includes(group.id) && activeFloorIndex !== null && activeRoomIndex !== null) {
+                    saveRoom(true); // Silent sync
+                }
+                debouncedAutoSave();
+            });
+        });
+
+        // Add input listeners for all config fields
+        document.querySelectorAll('#room-config input').forEach(input => {
+            input.addEventListener('input', () => {
+                if (activeFloorIndex !== null && activeRoomIndex !== null) {
+                    saveRoom(true); // Silent sync
+                }
+                debouncedAutoSave();
+            });
+        });
+
+        ['house_width', 'house_length', 'house_height'].forEach(id => {
+            const input = document.getElementById(id);
+            if (!input) return;
+            input.addEventListener('input', () => {
+                houseDimensions = {
+                    w: document.getElementById('house_width').value,
+                    l: document.getElementById('house_length').value,
+                    h: document.getElementById('house_height').value
+                };
+            });
+        });
+
+        function handleFileUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                uploadedImgB64 = e.target.result;
+                document.getElementById('upload-status').innerText = "✅ Image Selected";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function toggleRoomInputMode() {
+            const mode = getActiveSingle('room-input-mode');
+            roomInputMode = mode || 'Use Dimensions';
+            const showDimensions = roomInputMode === 'Use Dimensions';
+            document.getElementById('room-dimensions-panel').style.display = showDimensions ? 'block' : 'none';
+            document.getElementById('room-image-panel').style.display = showDimensions ? 'none' : 'block';
+        }
+
+        function handleHouseUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                houseImageB64 = e.target.result;
+                document.getElementById('house-upload-status').innerText = "✅ House Layout Selected";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function toggleHouseInputMode() {
+            const mode = getActiveSingle('house-input-mode');
+            const showDimensions = mode === 'Use House Dimensions';
+            document.getElementById('house-dimensions-panel').style.display = showDimensions ? 'block' : 'none';
+            document.getElementById('house-image-panel').style.display = showDimensions ? 'none' : 'block';
+        }
+
+        function saveRoom(silent = false) {
+            const typePill = document.querySelector("#room_type .pill.active");
+            const type = typePill ? typePill.innerText : "Living Room";
+
+            const styles = Array.from(document.querySelectorAll("#styles .pill.active")).map(p => {
+                if (p.dataset.custom) return document.getElementById('custom_style').value;
+                return p.innerText;
+            }).filter(v => v);
+
+            const colors = Array.from(document.querySelectorAll("#colors .pill.active")).map(p => {
+                if (p.dataset.custom) return document.getElementById('custom_color').value;
+                return p.innerText;
+            }).filter(v => v);
+
+            const furniture = Array.from(document.querySelectorAll("#furniture .pill.active")).map(p => {
+                if (p.dataset.custom) return document.getElementById('custom_furniture').value;
+                return p.innerText;
+            }).filter(v => v);
+
+            const w = document.getElementById('room_width').value;
+            const l = document.getElementById('room_length').value;
+            const h = document.getElementById('room_height').value;
+            const mode = getActiveSingle('room-input-mode') || 'Use Dimensions';
+
+            if (!silent) {
+                if (mode === 'Use Layout Image' && !uploadedImgB64) {
+                    alert("Please upload a layout image for this room.");
+                    return;
+                }
+                if (mode === 'Use Dimensions' && (!w || !l)) {
+                    alert("Please enter room width and length.");
+                    return;
+                }
+            }
+
+            const roomData = {
+                name: document.getElementById('room_name').value.trim(),
+                type,
+                styles,
+                colors,
+                furniture,
+                dimensions: { w, l, h },
+                image: uploadedImgB64,
+                inputMode: mode,
+                floor: floors[activeFloorIndex].name,
+                generatedImage: (activeRoomIndex !== null && floors[activeFloorIndex].rooms[activeRoomIndex]) ? floors[activeFloorIndex].rooms[activeRoomIndex].generatedImage : null
+            };
+
+            if (activeRoomIndex !== null) {
+                floors[activeFloorIndex].rooms[activeRoomIndex] = roomData;
+            } else {
+                floors[activeFloorIndex].rooms.push(roomData);
+                activeRoomIndex = floors[activeFloorIndex].rooms.length - 1;
+            }
+
+            renderFloors();
+            if (!silent) editRoom(activeFloorIndex, activeRoomIndex);
+
+            debouncedAutoSave();
+        }
+
+        function editRoom(fIdx, rIdx) {
+            activeFloorIndex = fIdx;
+            activeRoomIndex = rIdx;
+            const room = floors[fIdx].rooms[rIdx];
+
+            // Show Display Panel
+            showDisplay();
+            const container = document.getElementById('room-image-container');
+            if (room.generatedImage) {
+                container.innerHTML = `<img src="${room.generatedImage}" style="max-width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">`;
+            } else {
+                container.innerHTML = `<p id="no-image-text" style="color: var(--text-dim);">No image generated yet. Click 'Generate' to see magic happen.</p>`;
+            }
+
+            // Populate Config (Hidden but ready)
+            prepareConfigForm(room);
+            renderFloors();
+        }
+
+        function triggerEdit(fIdx, rIdx) {
+            activeFloorIndex = fIdx;
+            activeRoomIndex = rIdx;
+            const room = floors[fIdx].rooms[rIdx];
+            prepareConfigForm(room);
+            showConfig();
+            renderFloors();
+        }
+
+        function prepareConfigForm(room) {
+            document.getElementById('config-room-title').innerText = `Editing ${room.type} in ${room.floor}`;
+            document.getElementById('save-room-btn').innerText = "Update Room Details";
+
+            // Reset first
+            resetConfigForm();
+
+            // Set Pills
+            setGroupValue('room_type', room.type);
+            const resolvedInputMode = room.inputMode || (room.image ? 'Use Layout Image' : 'Use Dimensions');
+            setGroupValue('room-input-mode', resolvedInputMode);
+            toggleRoomInputMode();
+            setGroupMultiValue('styles', room.styles, 'custom_style');
+            setGroupMultiValue('colors', room.colors, 'custom_color');
+            setGroupMultiValue('furniture', room.furniture, 'custom_furniture');
+
+            document.getElementById('room_name').value = room.name || '';
+            document.getElementById('room_width').value = room.dimensions.w || '';
+            document.getElementById('room_length').value = room.dimensions.l || '';
+            document.getElementById('room_height').value = room.dimensions.h || '';
+
+            uploadedImgB64 = room.image;
+            document.getElementById('upload-status').innerText = uploadedImgB64 ? "✅ Image Selected" : "Upload Layout Image";
+        }
+
+        function deleteRoom(fIdx, rIdx) {
+            if (!confirm("Are you sure you want to delete this room?")) return;
+
+            floors[fIdx].rooms.splice(rIdx, 1);
+
+            if (activeFloorIndex === fIdx && activeRoomIndex === rIdx) {
+                activeRoomIndex = null;
+                document.getElementById('welcome-message').style.display = 'block';
+                document.getElementById('room-config').style.display = 'none';
+                document.getElementById('room-display').style.display = 'none';
+            } else if (activeFloorIndex === fIdx && activeRoomIndex > rIdx) {
+                activeRoomIndex--;
+            }
+
+            renderFloors();
+        }
+
+        function setGroupValue(groupId, value) {
+            const pills = document.getElementById(groupId).querySelectorAll('.pill');
+            pills.forEach(p => {
+                if (p.innerText === value) p.classList.add('active');
+                else p.classList.remove('active');
+            });
+        }
+
+        function setGroupMultiValue(groupId, values, customId) {
+            const pills = document.getElementById(groupId).querySelectorAll('.pill');
+            const customInput = document.getElementById(customId);
+            const customWrapper = document.getElementById(`custom-${groupId}-wrapper`);
+
+            let customVal = "";
+            pills.forEach(p => {
+                if (p.dataset.custom) {
+                    const nonCustomValues = Array.from(pills).filter(x => !x.dataset.custom).map(x => x.innerText);
+                    const foundCustom = values.filter(v => !nonCustomValues.includes(v));
+                    if (foundCustom.length > 0) {
+                        p.classList.add('active');
+                        customWrapper.classList.add('visible');
+                        customInput.value = foundCustom.join(', ');
+                    } else {
+                        p.classList.remove('active');
+                        customWrapper.classList.remove('visible');
+                        customInput.value = "";
+                    }
+                } else {
+                    if (values.includes(p.innerText)) p.classList.add('active');
+                    else p.classList.remove('active');
+                }
+            });
+        }
+
+        function getActiveSingle(groupId) {
+            const active = document.querySelector(`#${groupId} .pill.active`);
+            return active ? active.innerText : null;
+        }
+
+        function getActiveMulti(groupId) {
+            return Array.from(document.querySelectorAll(`#${groupId} .pill.active`)).map(p => p.innerText);
+        }
+
+        async function generateFloorplan() {
+            const loader = document.getElementById('loader');
+            const loaderText = document.getElementById('loader-text');
+            const loaderDetails = document.getElementById('loader-details');
+
+            loaderText.innerText = 'Generating 2D plan...';
+            loaderDetails.innerText = 'Using house inputs and rooms';
+            loader.style.display = 'block';
+
+            const mode = getActiveSingle('house-input-mode');
+            const referenceImage = mode === 'Use Layout Image'
+                ? houseImageB64
+                : (floors.flatMap(f => f.rooms).find(r => r.image)?.image || null);
+            const payload = {
+                floors,
+                reference_image: referenceImage,
+                house_dimensions: mode === 'Use House Dimensions' ? houseDimensions : null
+            };
+
+            try {
+                const res = await fetch('/generate_floorplan', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) {
+                    const errorData = await res.json();
+                    throw new Error(errorData.error || 'Failed to generate floor plan');
+                }
+
+                const data = await res.json();
+                lastFloorplanImage = data.image_url;
+                const container = document.getElementById('floorplan-image');
+                container.innerHTML = `<img src="${data.image_url}" style="max-width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">`;
+            } catch (e) {
+                alert(`Floor plan error: ${e.message}`);
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+
+        async function generateExterior() {
+            const loader = document.getElementById('loader');
+            const loaderText = document.getElementById('loader-text');
+            const loaderDetails = document.getElementById('loader-details');
+
+            loaderText.innerText = 'Generating exterior...';
+            loaderDetails.innerText = 'Customizing facade and palette';
+            loader.style.display = 'block';
+
+            const payload = {
+                style: getActiveSingle('exterior-style'),
+                theme: getActiveSingle('exterior-theme'),
+                colors: getActiveMulti('exterior-colors'),
+                accents: getActiveMulti('exterior-accents'),
+                floors,
+                house_dimensions: houseDimensions
+            };
+
+            try {
+                const res = await fetch('/generate_exterior', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) {
+                    const errorData = await res.json();
+                    throw new Error(errorData.error || 'Failed to generate exterior');
+                }
+
+                const data = await res.json();
+                lastExteriorImage = data.image_url;
+                const container = document.getElementById('exterior-image');
+                container.innerHTML = `<img src="${data.image_url}" style="max-width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">`;
+            } catch (e) {
+                alert(`Exterior error: ${e.message}`);
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+
+        async function generateActiveRoom() {
+            if (activeFloorIndex === null || activeRoomIndex === null) {
+                alert("Select a room to generate an interior image.");
+                return;
+            }
+
+            const room = floors[activeFloorIndex].rooms[activeRoomIndex];
+            const loader = document.getElementById('loader');
+            const loaderText = document.getElementById('loader-text');
+            const loaderDetails = document.getElementById('loader-details');
+
+            loaderText.innerText = 'Generating interior...';
+            loaderDetails.innerText = `${room.type} • ${room.floor}`;
+            loader.style.display = 'block';
+
+            const payload = {
+                ...room,
+                house_dimensions: houseDimensions
+            };
+
+            try {
+                const res = await fetch("/generate", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) {
+                    const errorData = await res.json();
+                    throw new Error(errorData.error || "Failed to generate interior");
+                }
+
+                const data = await res.json();
+                floors[activeFloorIndex].rooms[activeRoomIndex].generatedImage = data.image_url;
+                const container = document.getElementById('room-image-container');
+                container.innerHTML = `<img src="${data.image_url}" style="max-width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">`;
+                autoSaveProject();
+            } catch (e) {
+                alert(`Interior error: ${e.message}`);
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+
+        function generateSelected() {
+            const activeTab = document.querySelector('.tab-btn.active')?.dataset.tab;
+            if (activeTab === 'floorplan') {
+                generateFloorplan();
+                return;
+            }
+            if (activeTab === 'exterior') {
+                generateExterior();
+                return;
+            }
+            generateActiveRoom();
+        }
+
+        async function generateEverything() {
+            await generateAll();
+            await generateFloorplan();
+            await generateExterior();
+        }
+
+        async function generateAll() {
+            const roomsToGenerate = [];
+            floors.forEach((f, fIdx) => {
+                f.rooms.forEach((r, rIdx) => {
+                    roomsToGenerate.push({ floorIdx: fIdx, roomIdx: rIdx, data: r });
+                });
+            });
+
+            if (roomsToGenerate.length === 0) return;
+
+            const loader = document.getElementById('loader');
+            const loaderText = document.getElementById('loader-text');
+            const loaderDetails = document.getElementById('loader-details');
+
+            loader.style.display = 'block';
+
+            for (const item of roomsToGenerate) {
+                const room = item.data;
+                loaderText.innerText = `Generating Design...`;
+                loaderDetails.innerText = `Current: ${room.type} (${room.floor})`;
+
+                const payload = {
+                    ...room,
+                    house_dimensions: houseDimensions
+                };
+
+                try {
+                    const res = await fetch("/generate", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!res.ok) {
+                        const errorData = await res.json();
+                        throw new Error(errorData.error || "Internal Server Error");
+                    }
+
+                    const data = await res.json();
+                    floors[item.floorIdx].rooms[item.roomIdx].generatedImage = data.image_url;
+
+                    // Update UI if we are looking at this room
+                    if (activeFloorIndex === item.floorIdx && activeRoomIndex === item.roomIdx) {
+                        const container = document.getElementById('room-image-container');
+                        container.innerHTML = `<img src="${data.image_url}" style="max-width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">`;
+                    }
+
+                    // Auto-save after each room generation
+                    autoSaveProject();
+                } catch (e) {
+                    console.error("Failed to generate", e);
+                    alert(`Error in ${room.type}: ${e.message}`);
+                }
+            }
+
+            loader.style.display = 'none';
+            renderFloors();
+        }
+
+        function showResults(results) {
+            // No longer used as much, but kept for compatibility or overview
+            const grid = document.getElementById('result-grid');
+            grid.innerHTML = results.map(r => `
+                <div style="background:var(--card-bg); padding:15px; border-radius:15px;">
+                    <img src="${r.image}" style="width:100%; border-radius:10px; margin-bottom:10px;">
+                    <h4 style="color:#fff;">${r.room.type} (${r.room.floor})</h4>
+                    <p style="font-size:12px; color:var(--text-dim);">${r.room.styles.join(', ')}</p>
+                </div>
+            `).join('');
+            document.getElementById('result-overlay').style.display = 'block';
+        }
+
+        function closeResults() {
+            document.getElementById('result-overlay').style.display = 'none';
+        }
+
+    </script>
+
+</body>
+
+</html>

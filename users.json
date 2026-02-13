@@ -1,0 +1,32 @@
+[
+  {
+    "username": "asd",
+    "email": "gAAAAABpaftutEAa8n9DUct_VhvhFMemOYtOxHDsOqdNOFrD2WNGJeZMU_3agDxXMwPwUWmrlIQL8a5BgEWcevRzb5DGgfgWxw==",
+    "first": "gAAAAABpaftusGJ4uo_MGBLeDAx2-V8Glw3prkc8o2tbcg7Pvnk9rOC-kbk4YyKyoNQTcPy-hpCbJ9ayv2yZ87ELIpdwE6bFDA==",
+    "last": "gAAAAABpaftujtfJl3hyR7XIndfly8Hr2K2RPnZ9cvT90tN1jhzRqvUG_-h1JY8rX6qC4OpEOlgmkfu2gYWtibnPBNsqef_dmA==",
+    "password": "scrypt:32768:8:1$Nqo2D7aWJDKkBc6n$e72216e5a4e7e549e3d34d65790ce6d377bb690b043b6b2c10f61770664e6078426c7c176e9805e1c6b5c41b3c819b264daa673622745405de7e20e7e0d11bc9",
+    "age": "",
+    "role": "",
+    "created_at": "2026-01-15T13:04:49.134457Z"
+  },
+  {
+    "username": "qwe",
+    "email": "gAAAAABpaf0VrHaEAU1xjuqLONcwWg3zXUn6J6TKrpe-T5XloKmuWmtfV-rBoZRvh3z_kFyWWhZ18oMLzwAFTN5fDNNJA6uqjg==",
+    "first": "gAAAAABpaf0Vd9bYgDo-3VDBjCttdNbUBcYWWt7E02xPSdXQECH4JuTVfI70qU1HHFi1cIczJj68MEdLBS53Sv1X-NlnGyj6FA==",
+    "last": "gAAAAABpaf0VYHo0mcPPGbdMZMAw9mynZ1KDMAregQpG8Ym5JiXdd64tDH9RbwyfcKkzRHdYUOlGaT7PgpTSN0I4XJ4I-mGGww==",
+    "password": "scrypt:32768:8:1$R7AbU0YHF41A9Tcb$ba6b59553c52a0fed14e8e2b4b80daa57396ce65653f49ade6e58ac6210810da534992beebcf1929cc92bacc96e70979de81d09057c0ca98c29bd0fefad36663",
+    "age": "",
+    "role": "",
+    "created_at": "2026-01-16T08:55:49.814923Z"
+  },
+  {
+    "username": "zxc",
+    "email": "zxc@zxzc.zxc",
+    "first": "Rutuj",
+    "last": "Dhodapkar",
+    "password": "scrypt:32768:8:1$eJaE1mqe3vhwcOOJ$1edf254eeb16a1930eaf0743cd3683582b4b0cce1c291546dd7d9c72a2fc6fa6064d57841a15d9910cb8ebc6c33682b69480095faea57c30a967190737228517",
+    "age": "",
+    "role": "",
+    "created_at": "2026-01-23T07:33:26.770695"
+  }
+]
